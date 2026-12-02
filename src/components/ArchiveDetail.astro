@@ -4,6 +4,10 @@ import { downloadPath } from '../lib/archive.mjs';
 interface Props { item: any; locale: 'en' | 'zh'; Article: any }
 const { item, locale, Article } = Astro.props;
 const t = copy[locale];
+const curationCredit = /^\s*(?:Archive curation\b|档案整理(?=[：:\s/]))/i;
+const credits = item.type === 'card'
+  ? item.attribution.filter((credit: string) => !curationCredit.test(credit))
+  : item.attribution;
 const png = item.type === 'card' ? item.originalPng[locale] : null;
 const media = png ? `/media/${png.objectKey.split('/').map(encodeURIComponent).join('/')}` : item.imagePath;
 ---
@@ -18,7 +22,7 @@ const media = png ? `/media/${png.objectKey.split('/').map(encodeURIComponent).j
     <article class="prose">
       {Article && <Article />}
       {item.type === 'card' && <p><a class="download" href={downloadPath(item.json[locale])}>{t.downloadJson}</a></p>}
-      <div class="attribution">{item.attribution.map((credit: string) => <p>{credit}</p>)}</div>
+      <div class="attribution">{credits.map((credit: string) => <p>{credit}</p>)}</div>
     </article>
   </div>
   {item.type === 'worldbook' && <section class="reference-section"><h2>{t.references}</h2><ul>{item.references[locale].map((reference: string) => <li>{reference}</li>)}</ul>
