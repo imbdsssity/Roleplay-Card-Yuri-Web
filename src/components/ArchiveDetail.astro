@@ -1,9 +1,13 @@
 ---
 import { copy } from '../lib/copy.mjs';
 import { downloadPath } from '../lib/archive.mjs';
+import cardTags from '../content/card-tags.json';
+import '../styles/card-tags.css';
 interface Props { item: any; locale: 'en' | 'zh'; Article: any }
 const { item, locale, Article } = Astro.props;
 const t = copy[locale];
+const localizedTags = cardTags as Record<string, Record<'en' | 'zh', string[]>>;
+const tags = item.type === 'card' ? localizedTags[item.slug]?.[locale] ?? [] : [];
 const curationCredit = /^\s*(?:Archive curation\b|档案整理(?=[：:\s/]))/i;
 const credits = item.type === 'card'
   ? item.attribution.filter((credit: string) => !curationCredit.test(credit))
@@ -13,7 +17,12 @@ const media = png ? `/media/${png.objectKey.split('/').map(encodeURIComponent).j
 ---
 <div class="page-shell detail-page">
   <a class="back" href={`/${locale}/`}>{t.back}</a>
-  <header class="detail-heading"><p class="eyebrow">{item.type === 'card' ? t.cards : t.worldbooks}</p><h1>{item.title[locale]}</h1><p class="lead">{item.summary[locale]}</p></header>
+  <header class="detail-heading"><p class="eyebrow">{item.type === 'card' ? t.cards : t.worldbooks}</p><h1>{item.title[locale]}</h1><p class="lead">{item.summary[locale]}</p>
+    {tags.length > 0 && <div class="card-tags">
+      <p class="card-tags-label" id="card-tags-label">{locale === 'en' ? 'Tags' : '标签'}</p>
+      <ul class="card-tags-list" role="list" aria-labelledby="card-tags-label">{tags.map((tag) => <li>{tag}</li>)}</ul>
+    </div>}
+  </header>
   <div class="detail-grid">
     <div class="detail-art">
       {png ? <a href={downloadPath(png)} aria-label={t.downloadPng}><img src={media} alt={item.title[locale]} width="600" height="750" /></a> : <img src={media} alt={item.title[locale]} width="600" height="750" />}
