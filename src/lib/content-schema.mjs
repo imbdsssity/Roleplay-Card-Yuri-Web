@@ -57,7 +57,8 @@ export const contentSchema = z.discriminatedUnion('type', [Card, Worldbook]).sup
 });
 // The same selector must feed page generation and the eventual download allowlist.
 export function selectPublished(items) {
-  return contentListSchema.parse(items).filter((item) => item.status === 'published');
+  return contentListSchema.parse(items).filter((item) => item.status === 'published' &&
+    (item.type !== 'card' || item.slug !== 'hong-kong-circle-chronicles'));
 }
 export const pluginSchema = z.object({ version: text, releaseUrl: httpsUrl, updated: z.iso.date(),
   assets: z.array(z.object({ label: locale(text), format: z.enum(['zip', 'tgz']), url: httpsUrl,
