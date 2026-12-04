@@ -1,0 +1,36 @@
+{
+  "original": {
+    "other": [
+      "dragons-and-the-preacher",
+      "no-echo-from-the-other-bank",
+      "next-week-if-it-rains",
+      "xiaoxiao-and-little-leaf"
+    ],
+    "collections": [
+      {
+        "slug": "saints-and-martyrs",
+        "title": {"en": "Saints & Martyrs", "zh": "圣人与殉道者"},
+        "cards": ["fusca-and-maura", "the-names-we-leave", "she-prays-on-the-mountain"]
+      }
+    ]
+  },
+  "derivative": {
+    "collections": [
+      {
+        "slug": "puguang",
+        "title": {"en": "Puguang", "zh": "浦光"},
+        "cards": ["yi-yiyi", "ke-yu", "yeyu", "twenty-two-lms0022"]
+      },
+      {
+        "slug": "hong-kong-noir",
+        "title": {"en": "Hong Kong Noir", "zh": "香港黑色故事"},
+        "cards": ["hong-kong-noir-two-generations", "park-jaewon", "xu-jinhuai", "yu-qian"]
+      },
+      {
+        "slug": "great-zhou",
+        "title": {"en": "The Great Zhou Court", "zh": "大周朝堂"},
+        "cards": ["pei-xingzhi", "zhao-heng"]
+      }
+    ]
+  }
+}
