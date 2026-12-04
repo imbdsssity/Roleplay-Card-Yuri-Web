@@ -1210,5 +1210,125 @@
       "豪门",
       "前女友"
     ]
+  },
+  "dragons-and-the-preacher": {
+    "en": [
+      "Fantasy",
+      "Five Dragons",
+      "Sisterhood",
+      "Political Allegory",
+      "Religion",
+      "Generational Memory",
+      "Ensemble Cast",
+      "Plain Text",
+      "Multiple Eras",
+      "Multiple Viewpoints"
+    ],
+    "zh": [
+      "奇幻",
+      "五色龙",
+      "姐妹会",
+      "政治寓言",
+      "宗教",
+      "世代记忆",
+      "群像",
+      "纯文本",
+      "跨时代",
+      "多视角"
+    ]
+  },
+  "the-names-we-leave": {
+    "en": [
+      "Historical",
+      "Friendship between women",
+      "Optional yuri",
+      "Religious life",
+      "Multiple eras",
+      "Multiple player roles",
+      "Siena",
+      "Cormòns",
+      "Pilgrimage",
+      "Optional magical realism"
+    ],
+    "zh": [
+      "历史",
+      "女性情谊",
+      "百合可选",
+      "宗教生活",
+      "多年代",
+      "多角色",
+      "锡耶纳",
+      "科尔蒙斯",
+      "徒步朝圣",
+      "魔幻现实主义可选"
+    ]
+  },
+  "she-prays-on-the-mountain": {
+    "en": [
+      "Yuri",
+      "Slow Burn",
+      "Religion",
+      "Immigration",
+      "Marriage",
+      "Social Realism",
+      "Italy",
+      "Ethical Mystery"
+    ],
+    "zh": [
+      "百合",
+      "慢热",
+      "宗教",
+      "移民",
+      "婚姻",
+      "社会现实主义",
+      "意大利",
+      "伦理悬疑"
+    ]
+  },
+  "no-echo-from-the-other-bank": {
+    "en": [
+      "Yuri",
+      "Dual Female Protagonists",
+      "Novel Generation",
+      "Political Allegory",
+      "Magical Realism",
+      "Realism",
+      "Yanjing",
+      "Tibet",
+      "Dual Routes",
+      "Tragedy"
+    ],
+    "zh": [
+      "百合",
+      "双女主",
+      "小说生成",
+      "政治寓言",
+      "魔幻现实主义",
+      "现实主义",
+      "盐井",
+      "藏地",
+      "双分支",
+      "悲剧"
+    ]
+  },
+  "fusca-and-maura": {
+    "en": [
+      "Historical fiction",
+      "Yuri",
+      "Early Christianity",
+      "Ravenna",
+      "Medieval Friuli",
+      "Pilgrimage",
+      "Multiple scenarios"
+    ],
+    "zh": [
+      "历史小说",
+      "百合",
+      "早期基督教",
+      "拉文纳（Ravenna）",
+      "中世纪弗留利（Friuli）",
+      "朝圣",
+      "多开场"
+    ]
   }
 }
