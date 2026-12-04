@@ -4,7 +4,7 @@
   "description": "Bilingual roleplay archive foundation",
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run check:content && astro build && node scripts/build-site-search.mjs",
+    "build": "npm run check:content && astro build && node scripts/build-site-search.mjs && node scripts/build-card-collections.mjs",
     "preview": "astro preview",
     "check": "astro check && npm run check:content && npm test",
     "check:content": "node scripts/check-content.mjs",
