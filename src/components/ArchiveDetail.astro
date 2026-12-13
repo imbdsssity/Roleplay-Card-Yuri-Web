@@ -2,14 +2,16 @@
 import { copy } from '../lib/copy.mjs';
 import { downloadPath } from '../lib/archive.mjs';
 import { cardCredits } from '../lib/card-credits.mjs';
+import { cardTagsFor } from '../lib/card-collection-tags.mjs';
 import cardTags from '../content/card-tags.json';
 import '../styles/card-tags.css';
 interface Props { item: any; locale: 'en' | 'zh'; Article: any }
 const { item, locale, Article } = Astro.props;
 const t = copy[locale];
 const localizedTags = cardTags as Record<string, Record<'en' | 'zh', string[]>>;
-const tags = item.type === 'card' ? localizedTags[item.slug]?.[locale] ?? [] : [];
-const credits = item.type === 'card'
+const tags = item.type === 'card' ? cardTagsFor(item.slug, locale, localizedTags[item.slug]?.[locale] ?? []) : [];
+type Credit = string | { label: string; books: string[] };
+const credits: Credit[] = item.type === 'card'
   ? cardCredits(item.slug, item.attribution, locale)
   : item.attribution;
 const png = item.type === 'card' ? item.originalPng[locale] : null;
@@ -31,7 +33,13 @@ const media = png ? `/media/${png.objectKey.split('/').map(encodeURIComponent).j
     <article class="prose">
       {Article && <Article />}
       {item.type === 'card' && <p><a class="download" href={downloadPath(item.json[locale])}>{t.downloadJson}</a></p>}
-      <div class="attribution">{credits.map((credit: string) => <p>{credit}</p>)}</div>
+      <div class="attribution">
+        {credits.map(credit => typeof credit === 'string' ? <p>{credit}</p> : (
+          <p>{credit.label}{credit.books.map((book, i) => (
+            <>{i > 0 && (locale === 'en' ? ', ' : '、')}<cite>{book}</cite></>
+          ))}</p>
+        ))}
+      </div>
     </article>
   </div>
   {item.type === 'worldbook' && <section class="reference-section"><h2>{t.references}</h2><ul>{item.references[locale].map((reference: string) => <li>{reference}</li>)}</ul>

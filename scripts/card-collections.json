@@ -1,7 +1,6 @@
 {
   "original": {
     "other": [
-      "dragons-and-the-preacher",
       "no-echo-from-the-other-bank",
       "next-week-if-it-rains",
       "xiaoxiao-and-little-leaf"
@@ -35,6 +34,91 @@
         "slug": "great-zhou",
         "title": {"en": "The Great Zhou Court", "zh": "大周朝堂"},
         "cards": ["pei-xingzhi", "zhao-heng"]
+      },
+      {
+        "slug": "campus-life",
+        "title": {"en": "Campus Life", "zh": "校园生活"},
+        "cards": ["huaiyan", "shen-ci", "shen-lianqing", "tan-jianxue", "chen-dongdong", "the-407-quartet-yuri-edition"]
+      },
+      {
+        "slug": "old-friends",
+        "title": {"en": "Old Friends, New Feelings", "zh": "旧友新情"},
+        "cards": ["jiang-ting", "qin-chi", "zoe-zhou"]
+      },
+      {
+        "slug": "marriage",
+        "title": {"en": "Marriage & Divorce", "zh": "婚姻与离别"},
+        "cards": ["jiang-qiwang", "zhou-yuhuai"]
+      },
+      {
+        "slug": "county-towns",
+        "title": {"en": "Small-Town Families", "zh": "小城人家"},
+        "cards": ["he-yao", "zhaohui-s-fortune"]
+      },
+      {
+        "slug": "city-nights",
+        "title": {"en": "City Nights", "zh": "都市夜生活"},
+        "cards": ["chisaya", "chen-sanxiao", "whisper-bar-zhou-zhi"]
+      },
+      {
+        "slug": "making-ends-meet",
+        "title": {"en": "Making Ends Meet", "zh": "谋生记"},
+        "cards": ["chen-xingzhou", "song-yuanting", "jiang-huaisheng", "shen-zhuo"]
+      },
+      {
+        "slug": "sports-and-streams",
+        "title": {"en": "Sports, Games & Livestreams", "zh": "体育、游戏与直播"},
+        "cards": ["christina", "outside-the-circle-jiang-hanyu-ji-mian-yuri-edition", "ren-kai", "jiang-ye", "lin-jie"]
+      },
+      {
+        "slug": "stage-and-screen",
+        "title": {"en": "Stage & Screen", "zh": "舞台与银幕"},
+        "cards": ["eclipse-etching", "liu-yingyue", "mu-sheng", "wen-chi", "wen-min", "ren-yao"]
+      },
+      {
+        "slug": "business-leaders",
+        "title": {"en": "Business Leaders", "zh": "商界人物"},
+        "cards": ["duan-xi", "liang-xiumu", "lu-xingji", "qin-yu", "xu-yichun", "zuo-zhiyan"]
+      },
+      {
+        "slug": "wealth-and-power",
+        "title": {"en": "Wealth & Power", "zh": "权势之家"},
+        "cards": ["banshan-not-yet-over-beijing-s-four", "shao-junzhong", "tianzhou-two-sides-shen-weixing-shen-du", "stray-dog"]
+      },
+      {
+        "slug": "police",
+        "title": {"en": "Police Stories", "zh": "警界故事"},
+        "cards": ["he-zheng", "ji-zhuoye"]
+      },
+      {
+        "slug": "inside-fiction",
+        "title": {"en": "Inside Games & Novels", "zh": "穿进游戏与小说"},
+        "cards": ["ji-yuanbai", "jiang-yize"]
+      },
+      {
+        "slug": "alternate-lives",
+        "title": {"en": "Alternate Lives", "zh": "多重人生"},
+        "cards": ["rune-fingertip-fairytale", "twenty-days-of-indiscretion"]
+      },
+      {
+        "slug": "science-fiction",
+        "title": {"en": "Science Fiction Worlds", "zh": "科幻世界"},
+        "cards": ["a2-tower-6-1-yuri-edition", "interstellar-abo-19-1-yuri-edition", "interstellar-mermaids-n-1-yuri-edition", "maria-001"]
+      },
+      {
+        "slug": "spirits",
+        "title": {"en": "Spirits Among Us", "zh": "人间异灵"},
+        "cards": ["bai-lin", "sheling", "shang-yu", "sui-you", "xiao-zhufeng"]
+      },
+      {
+        "slug": "cultivation",
+        "title": {"en": "Sects & Cultivation", "zh": "仙门与修行"},
+        "cards": ["fuguang-realm-n-1", "beyond-the-timescape-yuri-fan-edition", "once-upon-a-time-in-muddled-valley", "mo-shanggui"]
+      },
+      {
+        "slug": "dynasties-in-crisis",
+        "title": {"en": "Dynasties in Crisis", "zh": "王朝危局"},
+        "cards": ["the-jianghu-above-the-court-below", "the-moon-hangs-high-a-yuri-ensemble"]
       }
     ]
   }
