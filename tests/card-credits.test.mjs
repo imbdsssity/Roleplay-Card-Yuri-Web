@@ -79,3 +79,13 @@ test('retired adaptation and compilation notes disappear, while the three Dune t
   assert.deepEqual(credits[2].books, ['Chapterhouse: Dune', 'Heretics of Dune', 'Dune']);
   assert.equal(credits[3], 'Cover: AI-generated');
 });
+
+test('separate English and Chinese setting lines produce a single localized bibliography', () => {
+  const input = ['Setting: Frank Herbert’s Dune', '世界观：弗兰克·赫伯特《沙丘》'];
+  const combined = ['Setting / 世界观: Frank Herbert’s Dune'];
+  for (const locale of ['en', 'zh']) {
+    const render = lines => cardCredits('bene-gesserit-the-counterfoil', lines, locale);
+    assert.deepEqual(render(input), render(combined));
+    assert.equal(render(input).filter(line => line.books).length, 1);
+  }
+});

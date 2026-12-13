@@ -38,10 +38,10 @@ function localize(line, locale) {
   const paired = line.match(/^(Card creator|Cover|Source) \/ (角色卡作者|封面|来源)[：:]\s*(.+) \/ (.+)$/i);
   if (paired) return locale === 'en' ? paired[1] + ': ' + paired[3] : paired[2] + '：' + paired[4];
   if (locale === 'zh') {
-    if (/^(Card creator|Cover|Source|Creator):/i.test(line)) return '';
+    if (/^(Card creator|Cover|Source|Creator|Setting|Based on):/i.test(line)) return '';
     return line.replace(/^封面：AI-generated/, '封面：AI 生成').replace(' (original card)', '（原卡）');
   }
-  return /^(角色卡作者|封面|来源|创作者)：/.test(line) ? '' : line;
+  return /^(角色卡作者|封面|来源|创作者|世界观|原著)：/.test(line) ? '' : line;
 }
 
 export function cardCredits(slug, attribution, locale) {
