@@ -1,6 +1,7 @@
 ---
 import { copy } from '../lib/copy.mjs';
 import { downloadPath } from '../lib/archive.mjs';
+import { cardCredits } from '../lib/card-credits.mjs';
 import cardTags from '../content/card-tags.json';
 import '../styles/card-tags.css';
 interface Props { item: any; locale: 'en' | 'zh'; Article: any }
@@ -8,9 +9,8 @@ const { item, locale, Article } = Astro.props;
 const t = copy[locale];
 const localizedTags = cardTags as Record<string, Record<'en' | 'zh', string[]>>;
 const tags = item.type === 'card' ? localizedTags[item.slug]?.[locale] ?? [] : [];
-const curationCredit = /^\s*(?:Archive curation\b|档案整理(?=[：:\s/]))/i;
 const credits = item.type === 'card'
-  ? item.attribution.filter((credit: string) => !curationCredit.test(credit))
+  ? cardCredits(item.slug, item.attribution, locale)
   : item.attribution;
 const png = item.type === 'card' ? item.originalPng[locale] : null;
 const media = png ? `/media/${png.objectKey.split('/').map(encodeURIComponent).join('/')}` : item.imagePath;
