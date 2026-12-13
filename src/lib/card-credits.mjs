@@ -1,3 +1,4 @@
+import { coverCredit } from './card-covers.mjs';
 import collections from '../../scripts/card-collections.json' with { type: 'json' };
 
 // The collection builder assigns all remaining cards to Derivative.
@@ -37,10 +38,10 @@ function localize(line, locale) {
   const paired = line.match(/^(Card creator|Cover|Source) \/ (角色卡作者|封面|来源)[：:]\s*(.+) \/ (.+)$/i);
   if (paired) return locale === 'en' ? paired[1] + ': ' + paired[3] : paired[2] + '：' + paired[4];
   if (locale === 'zh') {
-    if (/^(Card creator|Cover|Source|Creator):/i.test(line)) return '';
+    if (/^(Card creator|Cover|Source|Creator|Setting|Based on):/i.test(line)) return '';
     return line.replace(/^封面：AI-generated/, '封面：AI 生成').replace(' (original card)', '（原卡）');
   }
-  return /^(角色卡作者|封面|来源|创作者)：/.test(line) ? '' : line;
+  return /^(角色卡作者|封面|来源|创作者|世界观|原著)：/.test(line) ? '' : line;
 }
 
 export function cardCredits(slug, attribution, locale) {
@@ -57,5 +58,19 @@ export function cardCredits(slug, attribution, locale) {
     result.push(...lines.filter(isCreator));
     result.push(locale === 'en' ? 'Adapter: sszlzzz' : '改编者：sszlzzz');
   }
-  return [...result, ...lines.filter(line => !isCreator(line))];
+  const isCover = line => /^(?:Cover:|封面：)/i.test(line);
+  for (const line of lines) {
+    if (isCreator(line) || isCover(line)) continue;
+    if (slug === 'next-week-if-it-rains' && /^(Source:|来源：)/.test(line)) continue;
+    if (slug === 'stray-dog' && /^(Adapted from:|改编自：)/.test(line)) continue;
+    result.push(line);
+    if (slug === 'bene-gesserit-the-counterfoil' && /^(Setting:|世界观：)/.test(line)) {
+      result.push(locale === 'en'
+        ? { label: 'Sources: ', books: ['Chapterhouse: Dune', 'Heretics of Dune', 'Dune'] }
+        : { label: '参考书目：', books: ['《圣殿沙丘》', '《沙丘异端》', '《沙丘》'] });
+    }
+  }
+  const cover = coverCredit(slug, locale, lines.find(isCover));
+  if (cover) result.push(cover);
+  return result;
 }
