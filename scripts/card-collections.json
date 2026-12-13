@@ -11,6 +11,11 @@
         "slug": "saints-and-martyrs",
         "title": {"en": "Saints & Martyrs", "zh": "圣人与殉道者"},
         "cards": ["fusca-and-maura", "the-names-we-leave", "she-prays-on-the-mountain"]
+      },
+      {
+        "slug": "sisterhood",
+        "title": {"en": "Sisterhood", "zh": "姐妹会"},
+        "cards": ["interactive-gilead", "bene-gesserit-the-counterfoil", "dragons-and-the-preacher"]
       }
     ]
   },

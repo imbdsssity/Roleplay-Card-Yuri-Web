@@ -38,18 +38,22 @@ function readTiles(source, doc, locale) {
   return tiles;
 }
 
-function getGroups(config, tiles) {
-  const seen = new Set();
-  const claim = slugs => slugs.flatMap(slug => {
-    if (seen.has(slug)) throw new Error('Duplicate collection membership: '+slug);
-    seen.add(slug);
-    return tiles.has(slug) ? [tiles.get(slug)] : [];
-  });
+export function getGroups(config, tiles) {
+  const assigned = new Set();
+  const claim = slugs => {
+    const members = new Set();
+    return slugs.flatMap(slug => {
+      if (members.has(slug)) throw new Error('Duplicate card in one collection: ' + slug);
+      members.add(slug);
+      assigned.add(slug);
+      return tiles.has(slug) ? [tiles.get(slug)] : [];
+    });
+  };
   const named = category => config[category].collections.map(group => ({ ...group, tiles:claim(group.cards) })).filter(x=>x.tiles.length);
   const original = named('original');
   const originalOther = claim(config.original.other);
   const derivative = named('derivative');
-  const derivativeOther = [...tiles].filter(([slug])=>!seen.has(slug)).map(([,tile])=>tile);
+  const derivativeOther = [...tiles].filter(([slug])=>!assigned.has(slug)).map(([,tile])=>tile);
   if (originalOther.length) original.push({slug:'other',tiles:originalOther});
   if (derivativeOther.length) derivative.push({slug:'other',tiles:derivativeOther});
   return { original, derivative };

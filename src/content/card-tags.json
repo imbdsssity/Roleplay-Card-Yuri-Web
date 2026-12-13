@@ -53,6 +53,26 @@
       "纯文字"
     ]
   },
+  "bene-gesserit-the-counterfoil": {
+    "en": [
+      "Dune",
+      "Bene Gesserit",
+      "Institutional roleplay",
+      "Chapterhouse",
+      "Political fiction",
+      "Yuri",
+      "Optional romance"
+    ],
+    "zh": [
+      "沙丘",
+      "贝尼·杰瑟里特",
+      "姐妹会",
+      "圣殿沙丘",
+      "政治科幻",
+      "百合",
+      "可选感情线"
+    ]
+  },
   "beyond-the-timescape-yuri-fan-edition": {
     "en": [
       "Yuri",
@@ -405,6 +425,25 @@
       "多角恋",
       "群像",
       "系统"
+    ]
+  },
+  "interactive-gilead": {
+    "en": [
+      "Literary adaptation",
+      "The Handmaid’s Tale",
+      "The Testaments",
+      "Political fiction",
+      "Dystopia",
+      "Testimony",
+      "Multi-role"
+    ],
+    "zh": [
+      "文学改编",
+      "使女的故事",
+      "证言",
+      "反乌托邦",
+      "政治小说",
+      "多角色"
     ]
   },
   "ke-yu": {

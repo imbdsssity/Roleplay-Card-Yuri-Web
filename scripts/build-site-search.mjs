@@ -56,7 +56,7 @@ function headerSearch(locale, indexUrl) {
   </search>`;
 }
 
-function popularTags(locale, cards) {
+export function popularTags(locale, cards) {
   const counts = new Map();
   for (const row of cards) {
     const tags = new Map();
